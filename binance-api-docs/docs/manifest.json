@@ -1,0 +1,1206 @@
+{
+  "generated_at": "2025-11-08T05:04:47.786180+00:00",
+  "document_count": 150,
+  "documents": [
+    {
+      "url": "https://developers.binance.com/docs/derivatives/change-log",
+      "title": "Change Log",
+      "source_path": "/docs/derivatives/change-log",
+      "output": "derivatives/change-log.md",
+      "captured_at": "2025-11-08T05:04:09.837422+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/Introduction",
+      "title": "Introduction",
+      "source_path": "/docs/derivatives/Introduction",
+      "output": "derivatives/Introduction.md",
+      "captured_at": "2025-11-08T05:04:10.149232+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/quick-start",
+      "title": "Quick Start",
+      "source_path": "/docs/derivatives/quick-start",
+      "output": "derivatives/quick-start.md",
+      "captured_at": "2025-11-08T05:04:10.534319+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Order-Book-Ticker",
+      "title": "Symbol Order Book Ticker",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Order-Book-Ticker",
+      "output": "derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Order-Book-Ticker.md",
+      "captured_at": "2025-11-08T05:04:10.738997+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/general-info",
+      "title": "General Info",
+      "source_path": "/docs/derivatives/usds-margined-futures/general-info",
+      "output": "derivatives/usds-margined-futures/general-info.md",
+      "captured_at": "2025-11-08T05:04:11.082467+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-api-general-info",
+      "title": "WebSocket API General Info",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-api-general-info",
+      "output": "derivatives/usds-margined-futures/websocket-api-general-info.md",
+      "captured_at": "2025-11-08T05:04:11.455727+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/common-definition",
+      "title": "Public Endpoints Info",
+      "source_path": "/docs/derivatives/usds-margined-futures/common-definition",
+      "output": "derivatives/usds-margined-futures/common-definition.md",
+      "captured_at": "2025-11-08T05:04:11.782031+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api",
+      "title": "Test Connectivity",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api.md",
+      "captured_at": "2025-11-08T05:04:12.087917+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time",
+      "title": "Check Server Time",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time.md",
+      "captured_at": "2025-11-08T05:04:12.264972+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information",
+      "title": "Exchange Information",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information.md",
+      "captured_at": "2025-11-08T05:04:12.465325+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delist-Schedule",
+      "title": "Delist Schedule",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Delist-Schedule",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Delist-Schedule.md",
+      "captured_at": "2025-11-08T05:04:12.630739+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book",
+      "title": "Order Book",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Order-Book.md",
+      "captured_at": "2025-11-08T05:04:12.935208+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List",
+      "title": "Recent Trades List",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List.md",
+      "captured_at": "2025-11-08T05:04:13.246352+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Old-Trades-Lookup",
+      "title": "Old Trades Lookup (MARKET_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Old-Trades-Lookup",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Old-Trades-Lookup.md",
+      "captured_at": "2025-11-08T05:04:13.559913+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List",
+      "title": "Compressed/Aggregate Trades List",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List.md",
+      "captured_at": "2025-11-08T05:04:13.763442+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data",
+      "title": "Kline/Candlestick Data",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data.md",
+      "captured_at": "2025-11-08T05:04:13.935644+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data",
+      "title": "Continuous Contract Kline/Candlestick Data",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data.md",
+      "captured_at": "2025-11-08T05:04:14.260609+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data",
+      "title": "Index Price Kline/Candlestick Data",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data.md",
+      "captured_at": "2025-11-08T05:04:14.437361+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data",
+      "title": "Mark Price Kline/Candlestick Data",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data.md",
+      "captured_at": "2025-11-08T05:04:14.818907+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data",
+      "title": "Premium index Kline Data",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data.md",
+      "captured_at": "2025-11-08T05:04:15.178210+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price",
+      "title": "Mark Price",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Mark-Price.md",
+      "captured_at": "2025-11-08T05:04:15.493633+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+      "title": "Get Funding Rate History",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History.md",
+      "captured_at": "2025-11-08T05:04:15.890559+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info",
+      "title": "Get Funding Rate Info",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info.md",
+      "captured_at": "2025-11-08T05:04:16.063851+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics",
+      "title": "24hr Ticker Price Change Statistics",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics.md",
+      "captured_at": "2025-11-08T05:04:16.406179+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker",
+      "title": "Symbol Price Ticker(Deprecated)",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker.md",
+      "captured_at": "2025-11-08T05:04:16.724637+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker-v2",
+      "title": "Symbol Price Ticker V2",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker-v2",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker-v2.md",
+      "captured_at": "2025-11-08T05:04:17.109277+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker",
+      "title": "Symbol Order Book Ticker",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker.md",
+      "captured_at": "2025-11-08T05:04:17.279977+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price",
+      "title": "Quarterly Contract Settlement Price",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price.md",
+      "captured_at": "2025-11-08T05:04:17.454363+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest",
+      "title": "Open Interest",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Open-Interest.md",
+      "captured_at": "2025-11-08T05:04:17.693086+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics",
+      "title": "Open Interest Statistics",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics.md",
+      "captured_at": "2025-11-08T05:04:18.053810+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio",
+      "title": "Top Trader Long/Short Ratio (Positions)",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio.md",
+      "captured_at": "2025-11-08T05:04:18.451275+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio",
+      "title": "Top Trader Long/Short Ratio (Accounts)",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio.md",
+      "captured_at": "2025-11-08T05:04:18.830690+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio",
+      "title": "Long/Short Ratio",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio.md",
+      "captured_at": "2025-11-08T05:04:19.013669+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume",
+      "title": "Taker Buy/Sell Volume",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume.md",
+      "captured_at": "2025-11-08T05:04:19.332439+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Basis",
+      "title": "Basis",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Basis",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Basis.md",
+      "captured_at": "2025-11-08T05:04:19.569660+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information",
+      "title": "Composite Index Symbol Information",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information.md",
+      "captured_at": "2025-11-08T05:04:19.771932+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index",
+      "title": "Multi-Assets Mode Asset Index",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index.md",
+      "captured_at": "2025-11-08T05:04:19.971913+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents",
+      "title": "Query Index Price Constituents",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents.md",
+      "captured_at": "2025-11-08T05:04:20.157049+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance",
+      "title": "Query Insurance Fund Balance Snapshot",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance",
+      "output": "derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance.md",
+      "captured_at": "2025-11-08T05:04:20.504362+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/websocket-api",
+      "title": "Order Book",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/websocket-api",
+      "output": "derivatives/usds-margined-futures/market-data/websocket-api.md",
+      "captured_at": "2025-11-08T05:04:20.681018+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Price-Ticker",
+      "title": "Symbol Price Ticker",
+      "source_path": "/docs/derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Price-Ticker",
+      "output": "derivatives/usds-margined-futures/market-data/websocket-api/Symbol-Price-Ticker.md",
+      "captured_at": "2025-11-08T05:04:21.001183+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api",
+      "title": "New Order(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api",
+      "output": "derivatives/usds-margined-futures/trade/rest-api.md",
+      "captured_at": "2025-11-08T05:04:21.325857+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Place-Multiple-Orders",
+      "title": "Place Multiple Orders(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Place-Multiple-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Place-Multiple-Orders.md",
+      "captured_at": "2025-11-08T05:04:21.693968+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order",
+      "title": "Modify Order (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Modify-Order.md",
+      "captured_at": "2025-11-08T05:04:21.880916+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Multiple-Orders",
+      "title": "Modify Multiple Orders(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Multiple-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Modify-Multiple-Orders.md",
+      "captured_at": "2025-11-08T05:04:22.066601+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Order-Modify-History",
+      "title": "Get Order Modify History (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Order-Modify-History",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Get-Order-Modify-History.md",
+      "captured_at": "2025-11-08T05:04:22.255766+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Order",
+      "title": "Cancel Order (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Cancel-Order.md",
+      "captured_at": "2025-11-08T05:04:22.430213+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Multiple-Orders",
+      "title": "Cancel Multiple Orders (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Multiple-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Cancel-Multiple-Orders.md",
+      "captured_at": "2025-11-08T05:04:22.745029+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Open-Orders",
+      "title": "Cancel All Open Orders (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Open-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Open-Orders.md",
+      "captured_at": "2025-11-08T05:04:23.052372+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Auto-Cancel-All-Open-Orders",
+      "title": "Auto-Cancel All Open Orders (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Auto-Cancel-All-Open-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Auto-Cancel-All-Open-Orders.md",
+      "captured_at": "2025-11-08T05:04:23.228470+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Order",
+      "title": "Query Order (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Query-Order.md",
+      "captured_at": "2025-11-08T05:04:23.549150+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/All-Orders",
+      "title": "All Orders (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/All-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/All-Orders.md",
+      "captured_at": "2025-11-08T05:04:23.725182+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Open-Orders",
+      "title": "Current All Open Orders (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Open-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Current-All-Open-Orders.md",
+      "captured_at": "2025-11-08T05:04:24.089860+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Current-Open-Order",
+      "title": "Query Current Open Order (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Current-Open-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Query-Current-Open-Order.md",
+      "captured_at": "2025-11-08T05:04:24.424407+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Users-Force-Orders",
+      "title": "User's Force Orders (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Users-Force-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Users-Force-Orders.md",
+      "captured_at": "2025-11-08T05:04:24.802578+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Account-Trade-List",
+      "title": "Account Trade List (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Account-Trade-List",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Account-Trade-List.md",
+      "captured_at": "2025-11-08T05:04:24.981965+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Margin-Type",
+      "title": "Change Margin Type(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Margin-Type",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Change-Margin-Type.md",
+      "captured_at": "2025-11-08T05:04:25.307127+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Position-Mode",
+      "title": "Change Position Mode(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Position-Mode",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Change-Position-Mode.md",
+      "captured_at": "2025-11-08T05:04:25.615097+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Initial-Leverage",
+      "title": "Change Initial Leverage(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Initial-Leverage",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Change-Initial-Leverage.md",
+      "captured_at": "2025-11-08T05:04:25.859658+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Multi-Assets-Mode",
+      "title": "Change Multi-Assets Mode (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Multi-Assets-Mode",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Change-Multi-Assets-Mode.md",
+      "captured_at": "2025-11-08T05:04:26.034176+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Isolated-Position-Margin",
+      "title": "Modify Isolated Position Margin(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Isolated-Position-Margin",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Modify-Isolated-Position-Margin.md",
+      "captured_at": "2025-11-08T05:04:26.348534+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V2",
+      "title": "Position Information V2 (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V2",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Position-Information-V2.md",
+      "captured_at": "2025-11-08T05:04:26.545548+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V3",
+      "title": "Position Information V3 (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V3",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Position-Information-V3.md",
+      "captured_at": "2025-11-08T05:04:26.884723+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation",
+      "title": "Position ADL Quantile Estimation(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation.md",
+      "captured_at": "2025-11-08T05:04:27.193614+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Position-Margin-Change-History",
+      "title": "Get Position Margin Change History (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Position-Margin-Change-History",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Get-Position-Margin-Change-History.md",
+      "captured_at": "2025-11-08T05:04:27.368279+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order-Test",
+      "title": "Test Order(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order-Test",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/New-Order-Test.md",
+      "captured_at": "2025-11-08T05:04:27.551874+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Algo-Order",
+      "title": "New Algo Order(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/New-Algo-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/New-Algo-Order.md",
+      "captured_at": "2025-11-08T05:04:27.747627+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Algo-Order",
+      "title": "Cancel Algo Order (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Algo-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Cancel-Algo-Order.md",
+      "captured_at": "2025-11-08T05:04:27.923439+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Algo-Open-Orders",
+      "title": "Cancel All Algo Open Orders (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Algo-Open-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Algo-Open-Orders.md",
+      "captured_at": "2025-11-08T05:04:28.240025+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Algo-Order",
+      "title": "Query Algo Order (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Algo-Order",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Query-Algo-Order.md",
+      "captured_at": "2025-11-08T05:04:28.591182+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Algo-Open-Orders",
+      "title": "Current All Algo Open Orders (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Algo-Open-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Current-All-Algo-Open-Orders.md",
+      "captured_at": "2025-11-08T05:04:28.770196+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-All-Algo-Orders",
+      "title": "Query All Algo Orders (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/rest-api/Query-All-Algo-Orders",
+      "output": "derivatives/usds-margined-futures/trade/rest-api/Query-All-Algo-Orders.md",
+      "captured_at": "2025-11-08T05:04:29.098416+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api",
+      "title": "New Order(TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api.md",
+      "captured_at": "2025-11-08T05:04:29.293070+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api/Modify-Order",
+      "title": "Modify Order (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api/Modify-Order",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api/Modify-Order.md",
+      "captured_at": "2025-11-08T05:04:29.618653+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api/Cancel-Order",
+      "title": "Cancel Order (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api/Cancel-Order",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api/Cancel-Order.md",
+      "captured_at": "2025-11-08T05:04:29.941156+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api/Query-Order",
+      "title": "Query Order (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api/Query-Order",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api/Query-Order.md",
+      "captured_at": "2025-11-08T05:04:30.335551+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api/Position-Info-V2",
+      "title": "Position Information V2 (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api/Position-Info-V2",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api/Position-Info-V2.md",
+      "captured_at": "2025-11-08T05:04:30.688791+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/websocket-api/Position-Information",
+      "title": "Position Information (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/trade/websocket-api/Position-Information",
+      "output": "derivatives/usds-margined-futures/trade/websocket-api/Position-Information.md",
+      "captured_at": "2025-11-08T05:04:31.018890+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams",
+      "title": "Websocket Market Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams.md",
+      "captured_at": "2025-11-08T05:04:31.452533+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Live-Subscribing-Unsubscribing-to-streams",
+      "title": "Live Subscribing/Unsubscribing to streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Live-Subscribing-Unsubscribing-to-streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Live-Subscribing-Unsubscribing-to-streams.md",
+      "captured_at": "2025-11-08T05:04:31.629573+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Aggregate-Trade-Streams",
+      "title": "Aggregate Trade Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Aggregate-Trade-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Aggregate-Trade-Streams.md",
+      "captured_at": "2025-11-08T05:04:31.878369+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream",
+      "title": "Mark Price Stream",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream.md",
+      "captured_at": "2025-11-08T05:04:32.047115+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream-for-All-market",
+      "title": "Mark Price Stream for All market",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream-for-All-market",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream-for-All-market.md",
+      "captured_at": "2025-11-08T05:04:32.367280+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Kline-Candlestick-Streams",
+      "title": "Kline/Candlestick Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Kline-Candlestick-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Kline-Candlestick-Streams.md",
+      "captured_at": "2025-11-08T05:04:32.679183+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Continuous-Contract-Kline-Candlestick-Streams",
+      "title": "Continuous Contract Kline/Candlestick Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Continuous-Contract-Kline-Candlestick-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Continuous-Contract-Kline-Candlestick-Streams.md",
+      "captured_at": "2025-11-08T05:04:32.989329+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Mini-Ticker-Stream",
+      "title": "Individual Symbol Mini Ticker Stream",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Mini-Ticker-Stream",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Mini-Ticker-Stream.md",
+      "captured_at": "2025-11-08T05:04:33.156752+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Tickers-Streams",
+      "title": "All Market Tickers Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Tickers-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/All-Market-Tickers-Streams.md",
+      "captured_at": "2025-11-08T05:04:33.336514+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Ticker-Streams",
+      "title": "Individual Symbol Ticker Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Ticker-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Ticker-Streams.md",
+      "captured_at": "2025-11-08T05:04:33.511696+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Mini-Tickers-Stream",
+      "title": "All Market Mini Tickers Stream",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Mini-Tickers-Stream",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/All-Market-Mini-Tickers-Stream.md",
+      "captured_at": "2025-11-08T05:04:33.817494+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Book-Ticker-Streams",
+      "title": "Individual Symbol Book Ticker Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Book-Ticker-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Book-Ticker-Streams.md",
+      "captured_at": "2025-11-08T05:04:33.913304+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Book-Tickers-Stream",
+      "title": "All Book Tickers Stream",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Book-Tickers-Stream",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/All-Book-Tickers-Stream.md",
+      "captured_at": "2025-11-08T05:04:34.224621+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Liquidation-Order-Streams",
+      "title": "Liquidation Order Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Liquidation-Order-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Liquidation-Order-Streams.md",
+      "captured_at": "2025-11-08T05:04:34.400124+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams",
+      "title": "All Market Liquidation Order Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams.md",
+      "captured_at": "2025-11-08T05:04:34.574369+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Partial-Book-Depth-Streams",
+      "title": "Partial Book Depth Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Partial-Book-Depth-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Partial-Book-Depth-Streams.md",
+      "captured_at": "2025-11-08T05:04:34.756645+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Diff-Book-Depth-Streams",
+      "title": "Diff. Book Depth Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Diff-Book-Depth-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Diff-Book-Depth-Streams.md",
+      "captured_at": "2025-11-08T05:04:34.933679+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly",
+      "title": "How to manage a local order book correctly",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly.md",
+      "captured_at": "2025-11-08T05:04:35.235585+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Composite-Index-Symbol-Information-Streams",
+      "title": "Composite Index Symbol Information Streams",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Composite-Index-Symbol-Information-Streams",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Composite-Index-Symbol-Information-Streams.md",
+      "captured_at": "2025-11-08T05:04:35.411648+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Contract-Info-Stream",
+      "title": "Contract Info Stream",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Contract-Info-Stream",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Contract-Info-Stream.md",
+      "captured_at": "2025-11-08T05:04:35.588717+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Multi-Assets-Mode-Asset-Index",
+      "title": "Multi-Assets Mode Asset Index",
+      "source_path": "/docs/derivatives/usds-margined-futures/websocket-market-streams/Multi-Assets-Mode-Asset-Index",
+      "output": "derivatives/usds-margined-futures/websocket-market-streams/Multi-Assets-Mode-Asset-Index.md",
+      "captured_at": "2025-11-08T05:04:35.765679+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams",
+      "title": "User Data Streams Connect",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams",
+      "output": "derivatives/usds-margined-futures/user-data-streams.md",
+      "captured_at": "2025-11-08T05:04:35.934354+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream",
+      "title": "Start User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream.md",
+      "captured_at": "2025-11-08T05:04:36.102478+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream",
+      "title": "Keepalive User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream.md",
+      "captured_at": "2025-11-08T05:04:36.271522+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream",
+      "title": "Close User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream.md",
+      "captured_at": "2025-11-08T05:04:36.465654+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream-Wsp",
+      "title": "Start User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream-Wsp",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream-Wsp.md",
+      "captured_at": "2025-11-08T05:04:36.777577+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream-Wsp",
+      "title": "Keepalive User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream-Wsp",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream-Wsp.md",
+      "captured_at": "2025-11-08T05:04:36.951244+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream-Wsp",
+      "title": "Close User Data Stream (USER_STREAM)",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream-Wsp",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream-Wsp.md",
+      "captured_at": "2025-11-08T05:04:37.146378+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-User-Data-Stream-Expired",
+      "title": "Event: User Data Stream Expired",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-User-Data-Stream-Expired",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-User-Data-Stream-Expired.md",
+      "captured_at": "2025-11-08T05:04:37.455272+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Balance-and-Position-Update",
+      "title": "Event: Balance and Position Update",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Balance-and-Position-Update",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Balance-and-Position-Update.md",
+      "captured_at": "2025-11-08T05:04:37.654822+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Margin-Call",
+      "title": "Event: Margin Call",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Margin-Call",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Margin-Call.md",
+      "captured_at": "2025-11-08T05:04:37.841162+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Order-Update",
+      "title": "Event: Order Update",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Order-Update",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Order-Update.md",
+      "captured_at": "2025-11-08T05:04:38.018698+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Trade-Lite",
+      "title": "Event: Trade Lite Update",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Trade-Lite",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Trade-Lite.md",
+      "captured_at": "2025-11-08T05:04:38.186380+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Account-Configuration-Update-previous-Leverage-Update",
+      "title": "Event: Account Configuration Update previous Leverage Update",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Account-Configuration-Update-previous-Leverage-Update",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Account-Configuration-Update-previous-Leverage-Update.md",
+      "captured_at": "2025-11-08T05:04:38.361138+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-STRATEGY-UPDATE",
+      "title": "Event: STRATEGY_UPDATE",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-STRATEGY-UPDATE",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-STRATEGY-UPDATE.md",
+      "captured_at": "2025-11-08T05:04:38.537101+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-GRID-UPDATE",
+      "title": "Event: GRID_UPDATE",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-GRID-UPDATE",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-GRID-UPDATE.md",
+      "captured_at": "2025-11-08T05:04:38.701720+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Conditional-Order-Trigger-Reject",
+      "title": "Event: Conditional_Order_Trigger_Reject",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Conditional-Order-Trigger-Reject",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Conditional-Order-Trigger-Reject.md",
+      "captured_at": "2025-11-08T05:04:39.005216+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Event-Algo-Order-Update",
+      "title": "Event: Algo Order Update",
+      "source_path": "/docs/derivatives/usds-margined-futures/user-data-streams/Event-Algo-Order-Update",
+      "output": "derivatives/usds-margined-futures/user-data-streams/Event-Algo-Order-Update.md",
+      "captured_at": "2025-11-08T05:04:39.207776+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api",
+      "title": "New Future Account Transfer",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api",
+      "output": "derivatives/usds-margined-futures/account/rest-api.md",
+      "captured_at": "2025-11-08T05:04:39.391145+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V3",
+      "title": "Futures Account Balance V3 (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V3",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V3.md",
+      "captured_at": "2025-11-08T05:04:39.578283+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V2",
+      "title": "Futures Account Balance V2 (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V2",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V2.md",
+      "captured_at": "2025-11-08T05:04:39.882656+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V3",
+      "title": "Account Information V3(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V3",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Account-Information-V3.md",
+      "captured_at": "2025-11-08T05:04:40.094221+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V2",
+      "title": "Account Information V2(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V2",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Account-Information-V2.md",
+      "captured_at": "2025-11-08T05:04:40.318766+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Future-Account-Transaction-History-List",
+      "title": "Get Future Account Transaction History List(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Future-Account-Transaction-History-List",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Future-Account-Transaction-History-List.md",
+      "captured_at": "2025-11-08T05:04:40.628476+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/User-Commission-Rate",
+      "title": "User Commission Rate (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/User-Commission-Rate",
+      "output": "derivatives/usds-margined-futures/account/rest-api/User-Commission-Rate.md",
+      "captured_at": "2025-11-08T05:04:40.800718+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Config",
+      "title": "Futures Account Configuration(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Account-Config",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Account-Config.md",
+      "captured_at": "2025-11-08T05:04:41.104247+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Symbol-Config",
+      "title": "Symbol Configuration(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Symbol-Config",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Symbol-Config.md",
+      "captured_at": "2025-11-08T05:04:41.269666+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Query-Rate-Limit",
+      "title": "Query User Rate Limit (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Query-Rate-Limit",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Query-Rate-Limit.md",
+      "captured_at": "2025-11-08T05:04:41.585619+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Notional-and-Leverage-Brackets",
+      "title": "Notional and Leverage Brackets (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Notional-and-Leverage-Brackets",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Notional-and-Leverage-Brackets.md",
+      "captured_at": "2025-11-08T05:04:41.771019+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Multi-Assets-Mode",
+      "title": "Get Current Multi-Assets Mode (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Multi-Assets-Mode",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Current-Multi-Assets-Mode.md",
+      "captured_at": "2025-11-08T05:04:42.075677+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Position-Mode",
+      "title": "Get Current Position Mode(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Position-Mode",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Current-Position-Mode.md",
+      "captured_at": "2025-11-08T05:04:42.314533+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Income-History",
+      "title": "Get Income History (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Income-History",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Income-History.md",
+      "captured_at": "2025-11-08T05:04:42.487671+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Trading-Quantitative-Rules-Indicators",
+      "title": "Futures Trading Quantitative Rules Indicators (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Trading-Quantitative-Rules-Indicators",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Futures-Trading-Quantitative-Rules-Indicators.md",
+      "captured_at": "2025-11-08T05:04:42.678057+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Transaction-History",
+      "title": "Get Download Id For Futures Transaction History(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Transaction-History",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Transaction-History.md",
+      "captured_at": "2025-11-08T05:04:42.848017+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Transaction-History-Download-Link-by-Id",
+      "title": "Get Futures Transaction History Download Link by Id (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Transaction-History-Download-Link-by-Id",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Futures-Transaction-History-Download-Link-by-Id.md",
+      "captured_at": "2025-11-08T05:04:43.155952+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Order-History",
+      "title": "Get Download Id For Futures Order History (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Order-History",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Order-History.md",
+      "captured_at": "2025-11-08T05:04:43.325117+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Order-History-Download-Link-by-Id",
+      "title": "Get Futures Order History Download Link by Id (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Order-History-Download-Link-by-Id",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Futures-Order-History-Download-Link-by-Id.md",
+      "captured_at": "2025-11-08T05:04:43.660962+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Trade-History",
+      "title": "Get Download Id For Futures Trade History (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Trade-History",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Trade-History.md",
+      "captured_at": "2025-11-08T05:04:43.823553+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Trade-Download-Link-by-Id",
+      "title": "Get Futures Trade Download Link by Id(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Trade-Download-Link-by-Id",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-Futures-Trade-Download-Link-by-Id.md",
+      "captured_at": "2025-11-08T05:04:43.994130+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Toggle-BNB-Burn-On-Futures-Trade",
+      "title": "Toggle BNB Burn On Futures Trade (TRADE)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Toggle-BNB-Burn-On-Futures-Trade",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Toggle-BNB-Burn-On-Futures-Trade.md",
+      "captured_at": "2025-11-08T05:04:44.306025+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-BNB-Burn-Status",
+      "title": "Get BNB Burn Status (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/rest-api/Get-BNB-Burn-Status",
+      "output": "derivatives/usds-margined-futures/account/rest-api/Get-BNB-Burn-Status.md",
+      "captured_at": "2025-11-08T05:04:44.472528+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/websocket-api",
+      "title": "Futures Account Balance V2(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/websocket-api",
+      "output": "derivatives/usds-margined-futures/account/websocket-api.md",
+      "captured_at": "2025-11-08T05:04:44.683957+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/websocket-api/Futures-Account-Balance",
+      "title": "Futures Account Balance(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/websocket-api/Futures-Account-Balance",
+      "output": "derivatives/usds-margined-futures/account/websocket-api/Futures-Account-Balance.md",
+      "captured_at": "2025-11-08T05:04:44.861758+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/websocket-api/Account-Information-V2",
+      "title": "Account Information V2(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/websocket-api/Account-Information-V2",
+      "output": "derivatives/usds-margined-futures/account/websocket-api/Account-Information-V2.md",
+      "captured_at": "2025-11-08T05:04:45.216324+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/account/websocket-api/Account-Information",
+      "title": "Account Information(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/account/websocket-api/Account-Information",
+      "output": "derivatives/usds-margined-futures/account/websocket-api/Account-Information.md",
+      "captured_at": "2025-11-08T05:04:45.582215+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/convert",
+      "title": "List All Convert Pairs",
+      "source_path": "/docs/derivatives/usds-margined-futures/convert",
+      "output": "derivatives/usds-margined-futures/convert.md",
+      "captured_at": "2025-11-08T05:04:45.759793+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Send-quote-request",
+      "title": "Send Quote Request(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/convert/Send-quote-request",
+      "output": "derivatives/usds-margined-futures/convert/Send-quote-request.md",
+      "captured_at": "2025-11-08T05:04:46.067363+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Accept-Quote",
+      "title": "Accept the offered quote (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/convert/Accept-Quote",
+      "output": "derivatives/usds-margined-futures/convert/Accept-Quote.md",
+      "captured_at": "2025-11-08T05:04:46.391280+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Order-Status",
+      "title": "Order status(USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/convert/Order-Status",
+      "output": "derivatives/usds-margined-futures/convert/Order-Status.md",
+      "captured_at": "2025-11-08T05:04:46.700109+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/portfolio-margin-endpoints",
+      "title": "Classic Portfolio Margin Account Information (USER_DATA)",
+      "source_path": "/docs/derivatives/usds-margined-futures/portfolio-margin-endpoints",
+      "output": "derivatives/usds-margined-futures/portfolio-margin-endpoints.md",
+      "captured_at": "2025-11-08T05:04:47.017813+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/faq/stp-faq",
+      "title": "Self Trade Prevention (STP) FAQ",
+      "source_path": "/docs/derivatives/usds-margined-futures/faq/stp-faq",
+      "output": "derivatives/usds-margined-futures/faq/stp-faq.md",
+      "captured_at": "2025-11-08T05:04:47.362144+00:00",
+      "format": "markdown"
+    },
+    {
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/error-code",
+      "title": "Error Codes",
+      "source_path": "/docs/derivatives/usds-margined-futures/error-code",
+      "output": "derivatives/usds-margined-futures/error-code.md",
+      "captured_at": "2025-11-08T05:04:47.785908+00:00",
+      "format": "markdown"
+    }
+  ]
+}

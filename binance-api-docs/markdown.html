@@ -1,0 +1,1063 @@
+<div class="theme-doc-markdown markdown">
+    <meta name="docsearch:sidebar" content="derivatives">
+
+    <h1>General Info</h1>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="general-api-information">General API Information<a
+            class="hash-link" aria-label="Direct link to General API Information"
+            title="Direct link to General API Information"
+            href="/docs/derivatives/usds-margined-futures/general-info#general-api-information">​</a></h2>
+    <ul>
+        <li>Some endpoints will require an API Key. Please refer to <a
+                href="https://www.binance.com/en/support/articles/360002502072" target="_blank"
+                rel="noopener noreferrer">this page</a></li>
+        <li>The base endpoint is: <strong><a href="https://fapi.binance.com" target="_blank"
+                    rel="noopener noreferrer">https://fapi.binance.com</a></strong></li>
+        <li>All endpoints return either a JSON object or array.</li>
+        <li>Data is returned in <strong>ascending</strong> order. Oldest first, newest last.</li>
+        <li>All time and timestamp related fields are in milliseconds.</li>
+        <li>All data types adopt definition in JAVA.</li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="testnet-api-information">Testnet API Information<a
+            class="hash-link" aria-label="Direct link to Testnet API Information"
+            title="Direct link to Testnet API Information"
+            href="/docs/derivatives/usds-margined-futures/general-info#testnet-api-information">​</a></h3>
+    <ul>
+        <li>Most of the endpoints can be used in the testnet platform.</li>
+        <li>The REST base url for <strong>testnet</strong> is "<a href="https://demo-fapi.binance.com" target="_blank"
+                rel="noopener noreferrer">https://demo-fapi.binance.com</a>"</li>
+        <li>The Websocket base url for <strong>testnet</strong> is "wss://fstream.binancefuture.com"</li>
+    </ul>
+    <hr>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="general-information-on-endpoints">General Information on
+        Endpoints<a class="hash-link" aria-label="Direct link to General Information on Endpoints"
+            title="Direct link to General Information on Endpoints"
+            href="/docs/derivatives/usds-margined-futures/general-info#general-information-on-endpoints">​</a></h2>
+    <ul>
+        <li>For <code>GET</code> endpoints, parameters must be sent as a <code>query string</code>.</li>
+        <li>For <code>POST</code>, <code>PUT</code>, and <code>DELETE</code> endpoints, the parameters may be sent as a
+            <code>query string</code> or in the <code>request body</code> with content type
+            <code>application/x-www-form-urlencoded</code>. You may mix parameters between both the
+            <code>query string</code> and <code>request body</code> if you wish to do so.
+        </li>
+        <li>Parameters may be sent in any order.</li>
+        <li>If a parameter sent in both the <code>query string</code> and <code>request body</code>, the
+            <code>query string</code> parameter will be used.
+        </li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="http-return-codes">HTTP Return Codes<a class="hash-link"
+            aria-label="Direct link to HTTP Return Codes" title="Direct link to HTTP Return Codes"
+            href="/docs/derivatives/usds-margined-futures/general-info#http-return-codes">​</a></h3>
+    <ul>
+        <li>HTTP <code>4XX</code> return codes are used for for malformed requests;
+            the issue is on the sender's side.</li>
+        <li>HTTP <code>403</code> return code is used when the WAF Limit (Web Application Firewall) has been violated.
+        </li>
+        <li>HTTP <code>408</code> return code is used when a timeout has occurred while waiting for a response from the
+            backend server.</li>
+        <li>HTTP <code>429</code> return code is used when breaking a request rate limit.</li>
+        <li>HTTP <code>418</code> return code is used when an IP has been auto-banned for continuing to send requests
+            after receiving <code>429</code> codes.</li>
+        <li>HTTP <code>5XX</code> return codes are used for internal errors; the issue is on
+            Binance's side.
+            <ol>
+                <li>If there is an error message <strong>"Request occur unknown error."</strong>, please retry later.
+                </li>
+            </ol>
+        </li>
+        <li>HTTP <code>503</code> return code is used when:
+            <ol>
+                <li>If there is an error message <strong>"Unknown error, please check your request or try again
+                        later."</strong> returned in the response, the API successfully sent the request but not get a
+                    response within the timeout period.<br>
+                    It is important to <strong>NOT</strong> treat this as a failure operation; the execution status is
+                    <strong>UNKNOWN</strong> and could have been a success;</li>
+                <li>If there is an error message <strong>"Service Unavailable."</strong> returned in the response, it
+                    means this is a failure API operation and the service might be unavailable at the moment, you need
+                    to retry later.</li>
+                <li>If there is an error message <strong>"Internal error; unable to process your request. Please try
+                        again."</strong> returned in the response, it means this is a failure API operation and you can
+                    resend your request if you need.</li>
+                <li>If the response contains the error message <strong>"Request throttled by system-level protection.
+                        Reduce-only/close-position orders are exempt. Please try again." (-1008)</strong>, This
+                    indicates the node has exceeded its maximum concurrency and is temporarily throttled.
+                    Close-position, reduce-only, and cancel orders are exempt and will not receive this error.</li>
+            </ol>
+        </li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="http-503-status-message-variants--handling">HTTP 503 Status:
+        Message Variants &amp; Handling<a class="hash-link"
+            aria-label="Direct link to HTTP 503 Status: Message Variants &amp; Handling"
+            title="Direct link to HTTP 503 Status: Message Variants &amp; Handling"
+            href="/docs/derivatives/usds-margined-futures/general-info#http-503-status-message-variants--handling">​</a>
+    </h3>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7"
+        id="a-unknown-error-please-check-your-request-or-try-again-later-execution-status-unknown">A. “Unknown error,
+        please check your request or try again later.” (Execution status <strong>unknown</strong>)<a class="hash-link"
+            aria-label="Direct link to a-unknown-error-please-check-your-request-or-try-again-later-execution-status-unknown"
+            title="Direct link to a-unknown-error-please-check-your-request-or-try-again-later-execution-status-unknown"
+            href="/docs/derivatives/usds-margined-futures/general-info#a-unknown-error-please-check-your-request-or-try-again-later-execution-status-unknown">​</a>
+    </h4>
+    <ul>
+        <li><strong>Meaning</strong>: Request accepted but no response before timeout; <strong>execution may have
+                succeeded</strong>.</li>
+        <li><strong>Handling</strong>:
+            <ul>
+                <li><strong>Do not treat as immediate failure</strong>; first verify via <strong>WebSocket
+                        updates</strong> or <strong>orderId queries</strong> to avoid duplicates.</li>
+                <li>During peaks, prefer <strong>single orders</strong> over batch to reduce uncertainty.</li>
+            </ul>
+        </li>
+        <li><strong>Rate-limit counting</strong>: <strong>May or may not</strong> count, check header to verify rate
+            limit info</li>
+    </ul>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7" id="b-service-unavailable-failure">B. “Service Unavailable.”
+        (Failure)<a class="hash-link" aria-label="Direct link to B. “Service Unavailable.” (Failure)"
+            title="Direct link to B. “Service Unavailable.” (Failure)"
+            href="/docs/derivatives/usds-margined-futures/general-info#b-service-unavailable-failure">​</a></h4>
+    <ul>
+        <li><strong>Meaning</strong>: Service temporarily unavailable; <strong>100% failure</strong>.</li>
+        <li><strong>Handling</strong>: <strong>Retry with exponential backoff</strong> (e.g., 200ms → 400ms → 800ms, max
+            3–5 attempts).</li>
+        <li><strong>Rate-limit counting</strong>: <strong>not counted</strong></li>
+    </ul>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7"
+        id="c-request-throttled-by-system-level-protection-reduce-onlyclose-position-orders-are-exempt-please-try-again--1008-failure">
+        C. “Request throttled by system-level protection. Reduce-only/close-position orders are exempt. Please try
+        again.” (<strong>-1008</strong>, Failure)<a class="hash-link"
+            aria-label="Direct link to c-request-throttled-by-system-level-protection-reduce-onlyclose-position-orders-are-exempt-please-try-again--1008-failure"
+            title="Direct link to c-request-throttled-by-system-level-protection-reduce-onlyclose-position-orders-are-exempt-please-try-again--1008-failure"
+            href="/docs/derivatives/usds-margined-futures/general-info#c-request-throttled-by-system-level-protection-reduce-onlyclose-position-orders-are-exempt-please-try-again--1008-failure">​</a>
+    </h4>
+    <ul>
+        <li><strong>Meaning</strong>: System overload; <strong>100% failure</strong>.</li>
+        <li><strong>Handling</strong>: <strong>Retry with backoff</strong> and <strong>reduce concurrency</strong>;</li>
+        <li><strong>Applicable endpoints</strong>:
+            <ul>
+                <li><code>POST /fapi/v1/order</code></li>
+                <li><code>POST /fapi/v1/batchOrders</code></li>
+                <li><code>POST /fapi/v1/order/test</code></li>
+            </ul>
+        </li>
+        <li><strong>Rate-limit counting</strong>: <strong>Not counted</strong> (overload protection).</li>
+        <li><strong>Exception integrated here</strong>: When a request <strong>reduces exposure</strong> (Reduce-only /
+            Close-position: <code>closePosition = true</code>, or <code>positionSide = BOTH</code> with
+            <code>reduceOnly = true</code>, or <code>LONG+SELL</code>, or <code>SHORT+BUY</code>), it is <strong>not
+                affected or prioritized under -1008</strong> to ensure risk reduction.
+            <ul>
+                <li>Covered endpoints: <code>POST /fapi/v1/order</code>、<code>POST /fapi/v1/batchOrders</code> (when
+                    parameters satisfy the condition)</li>
+            </ul>
+        </li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="error-codes-and-messages">Error Codes and Messages<a
+            class="hash-link" aria-label="Direct link to Error Codes and Messages"
+            title="Direct link to Error Codes and Messages"
+            href="/docs/derivatives/usds-margined-futures/general-info#error-codes-and-messages">​</a></h3>
+    <ul>
+        <li>Any endpoint can return an ERROR</li>
+    </ul>
+    <blockquote>
+        <p><strong><em>The error payload is as follows:</em></strong></p>
+    </blockquote>
+    <div class="language-javascript codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-javascript codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">  </span><span class="token string-property property" style="color: rgb(54, 172, 170); --darkreader-inline-color: var(--darkreader-text-36acaa, #60cdcb);" data-darkreader-inline-color="">"code"</span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">:</span><span class="token plain"> </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">-</span><span class="token number" style="color: rgb(54, 172, 170); --darkreader-inline-color: var(--darkreader-text-36acaa, #60cdcb);" data-darkreader-inline-color="">1121</span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">  </span><span class="token string-property property" style="color: rgb(54, 172, 170); --darkreader-inline-color: var(--darkreader-text-36acaa, #60cdcb);" data-darkreader-inline-color="">"msg"</span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(227, 17, 108); --darkreader-inline-color: var(--darkreader-text-e3116c, #f03183);" data-darkreader-inline-color="">"Invalid symbol."</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"></span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">}</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <ul>
+        <li>Specific error codes and messages defined in <a
+                href="/docs/derivatives/usds-margined-futures/general-info#error-codes">Error Codes</a>.</li>
+    </ul>
+    <hr>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="sdk-and-code-demonstration">SDK and Code Demonstration<a
+            class="hash-link" aria-label="Direct link to SDK and Code Demonstration"
+            title="Direct link to SDK and Code Demonstration"
+            href="/docs/derivatives/usds-margined-futures/general-info#sdk-and-code-demonstration">​</a></h2>
+    <p><strong>Disclaimer:</strong></p>
+    <ul>
+        <li>The following SDKs are provided by partners and users, and are <strong>not officially</strong> produced.
+            They are only used to help users become familiar with the API endpoint. Please use it with caution and
+            expand R&amp;D according to your own situation.</li>
+        <li>Binance does not make any commitment to the safety and performance of the SDKs, nor will be liable for the
+            risks or even losses caused by using the SDKs.</li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="python3">Python3<a class="hash-link"
+            aria-label="Direct link to Python3" title="Direct link to Python3"
+            href="/docs/derivatives/usds-margined-futures/general-info#python3">​</a></h3>
+    <p><strong>SDK:</strong>
+        To get the provided SDK for Binance Futures Connector,
+        please visit <a href="https://github.com/binance/binance-connector-python" target="_blank"
+            rel="noopener noreferrer">https://github.com/binance/binance-connector-python</a>,
+        or use the command below:
+        <code>pip install binance-sdk-derivatives-trading-usds-futures</code>
+    </p>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="java">Java<a class="hash-link" aria-label="Direct link to Java"
+            title="Direct link to Java" href="/docs/derivatives/usds-margined-futures/general-info#java">​</a></h3>
+    <p>To get the provided SDK for Binance Futures,
+        please visit <a href="https://github.com/binance/binance-connector-java" target="_blank"
+            rel="noopener noreferrer">https://github.com/binance/binance-connector-java</a>,
+        or use the command below:
+        <code>git clone https://github.com/binance/binance-connector-java.git</code>
+    </p>
+    <hr>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="limits">LIMITS<a class="hash-link"
+            aria-label="Direct link to LIMITS" title="Direct link to LIMITS"
+            href="/docs/derivatives/usds-margined-futures/general-info#limits">​</a></h2>
+    <ul>
+        <li>The <code>/fapi/v1/exchangeInfo</code> <code>rateLimits</code> array contains objects related to the
+            exchange's <code>RAW_REQUEST</code>, <code>REQUEST_WEIGHT</code>, and <code>ORDER</code> rate limits. These
+            are further defined in the <code>ENUM definitions</code> section under
+            <code>Rate limiters (rateLimitType)</code>.</li>
+        <li>A <code>429</code> will be returned when either rate limit is violated.</li>
+    </ul>
+    <aside class="notice">
+        Binance has the right to further tighten the rate limits on users with intent to attack.
+    </aside>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="ip-limits">IP Limits<a class="hash-link"
+            aria-label="Direct link to IP Limits" title="Direct link to IP Limits"
+            href="/docs/derivatives/usds-margined-futures/general-info#ip-limits">​</a></h3>
+    <ul>
+        <li>Every request will contain <code>X-MBX-USED-WEIGHT-(intervalNum)(intervalLetter)</code> in the response
+            headers which has the current used weight for the IP for all request rate limiters defined.</li>
+        <li>Each route has a <code>weight</code> which determines for the number of requests each endpoint counts for.
+            Heavier endpoints and endpoints that do operations on multiple symbols will have a heavier
+            <code>weight</code>.</li>
+        <li>When a 429 is received, it's your obligation as an API to back off and not spam the API.</li>
+        <li><strong>Repeatedly violating rate limits and/or failing to back off after receiving 429s will result in an
+                automated IP ban (HTTP status 418).</strong></li>
+        <li>IP bans are tracked and <strong>scale in duration</strong> for repeat offenders, <strong>from 2 minutes to 3
+                days</strong>.</li>
+        <li><strong>The limits on the API are based on the IPs, not the API keys.</strong></li>
+    </ul>
+    <aside class="notice">
+        It is strongly recommended to use websocket stream for getting data as much as possible, which can not only
+        ensure the timeliness of the message, but also reduce the access restriction pressure caused by the request.
+    </aside>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="order-rate-limits">Order Rate Limits<a class="hash-link"
+            aria-label="Direct link to Order Rate Limits" title="Direct link to Order Rate Limits"
+            href="/docs/derivatives/usds-margined-futures/general-info#order-rate-limits">​</a></h3>
+    <ul>
+        <li>Every order response will contain a <code>X-MBX-ORDER-COUNT-(intervalNum)(intervalLetter)</code> header
+            which has the current order count for the account for all order rate limiters defined.</li>
+        <li>Rejected/unsuccessful orders are not guaranteed to have <code>X-MBX-ORDER-COUNT-**</code> headers in the
+            response.</li>
+        <li><strong>The order rate limit is counted against each account</strong>.</li>
+    </ul>
+    <hr>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="endpoint-security-type">Endpoint Security Type<a
+            class="hash-link" aria-label="Direct link to Endpoint Security Type"
+            title="Direct link to Endpoint Security Type"
+            href="/docs/derivatives/usds-margined-futures/general-info#endpoint-security-type">​</a></h2>
+    <ul>
+        <li>Each endpoint has a security type that determines the how you will
+            interact with it.</li>
+        <li>API-keys are passed into the Rest API via the <code>X-MBX-APIKEY</code>
+            header.</li>
+        <li>API-keys and secret-keys <strong>are case sensitive</strong>.</li>
+        <li>API-keys can be configured to only access certain types of secure endpoints.
+            For example, one API-key could be used for TRADE only, while another API-key
+            can access everything except for TRADE routes.</li>
+        <li>By default, API-keys can access all secure routes.</li>
+    </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Security Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>NONE</td>
+                <td>Endpoint can be accessed freely.</td>
+            </tr>
+            <tr>
+                <td>TRADE</td>
+                <td>Endpoint requires sending a valid API-Key and signature.</td>
+            </tr>
+            <tr>
+                <td>USER_DATA</td>
+                <td>Endpoint requires sending a valid API-Key and signature.</td>
+            </tr>
+            <tr>
+                <td>USER_STREAM</td>
+                <td>Endpoint requires sending a valid API-Key.</td>
+            </tr>
+            <tr>
+                <td>MARKET_DATA</td>
+                <td>Endpoint requires sending a valid API-Key.</td>
+            </tr>
+        </tbody>
+    </table>
+    <ul>
+        <li><code>TRADE</code> and <code>USER_DATA</code> endpoints are <code>SIGNED</code> endpoints.</li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="signed-trade-and-user_data-endpoint-security">SIGNED (TRADE and
+        USER_DATA) Endpoint Security<a class="hash-link"
+            aria-label="Direct link to SIGNED (TRADE and USER_DATA) Endpoint Security"
+            title="Direct link to SIGNED (TRADE and USER_DATA) Endpoint Security"
+            href="/docs/derivatives/usds-margined-futures/general-info#signed-trade-and-user_data-endpoint-security">​</a>
+    </h3>
+    <ul>
+        <li><code>SIGNED</code> endpoints require an additional parameter, <code>signature</code>, to be
+            sent in the <code>query string</code> or <code>request body</code>.</li>
+        <li>Endpoints use <code>HMAC SHA256</code> signatures. The <code>HMAC SHA256 signature</code> is a keyed
+            <code>HMAC SHA256</code> operation.
+            Use your <code>secretKey</code> as the key and <code>totalParams</code> as the value for the HMAC operation.
+        </li>
+        <li>The <code>signature</code> is <strong>not case sensitive</strong>.</li>
+        <li>Please make sure the <code>signature</code> is the end part of your <code>query string</code> or
+            <code>request body</code>.</li>
+        <li><code>totalParams</code> is defined as the <code>query string</code> concatenated with the
+            <code>request body</code>.
+        </li>
+    </ul>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="timing-security">Timing Security<a class="hash-link"
+            aria-label="Direct link to Timing Security" title="Direct link to Timing Security"
+            href="/docs/derivatives/usds-margined-futures/general-info#timing-security">​</a></h3>
+    <ul>
+        <li>A <code>SIGNED</code> endpoint also requires a parameter, <code>timestamp</code>, to be sent which
+            should be the millisecond timestamp of when the request was created and sent.</li>
+        <li>An additional parameter, <code>recvWindow</code>, may be sent to specify the number of
+            milliseconds after <code>timestamp</code> the request is valid for. If <code>recvWindow</code>
+            is not sent, <strong>it defaults to 5000</strong>.</li>
+    </ul>
+    <blockquote>
+        <p>The logic is as follows:</p>
+    </blockquote>
+    <div class="language-javascript codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-javascript codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token keyword control-flow" style="color: rgb(0, 0, 159); --darkreader-inline-color: var(--darkreader-text-00009f, #6da2ff);" data-darkreader-inline-color="">if</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">(</span><span class="token plain">timestamp </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">&lt;</span><span class="token plain"> serverTime </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">+</span><span class="token plain"> </span><span class="token number" style="color: rgb(54, 172, 170); --darkreader-inline-color: var(--darkreader-text-36acaa, #60cdcb);" data-darkreader-inline-color="">1000</span><span class="token plain"> </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">&amp;&amp;</span><span class="token plain"> serverTime </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">-</span><span class="token plain"> timestamp </span><span class="token operator" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">&lt;=</span><span class="token plain"> recvWindow</span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">)</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">  </span><span class="token comment" style="color: rgb(153, 153, 136); font-style: italic; --darkreader-inline-color: var(--darkreader-text-999988, #a29a8e);" data-darkreader-inline-color="">// process request</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"></span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">}</span><span class="token plain"> </span><span class="token keyword control-flow" style="color: rgb(0, 0, 159); --darkreader-inline-color: var(--darkreader-text-00009f, #6da2ff);" data-darkreader-inline-color="">else</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">  </span><span class="token comment" style="color: rgb(153, 153, 136); font-style: italic; --darkreader-inline-color: var(--darkreader-text-999988, #a29a8e);" data-darkreader-inline-color="">// reject request</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"></span><span class="token punctuation" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color="">}</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p><strong>Serious trading is about timing.</strong> Networks can be unstable and unreliable,
+        which can lead to requests taking varying amounts of time to reach the
+        servers. With <code>recvWindow</code>, you can specify that the request must be
+        processed within a certain number of milliseconds or be rejected by the
+        server.</p>
+    <aside class="notice">
+        It is recommended to use a small recvWindow of 5000 or less!
+    </aside>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="signed-endpoint-examples-for-post-fapiv1order---hmac-keys">SIGNED
+        Endpoint Examples for POST /fapi/v1/order - HMAC Keys<a class="hash-link"
+            aria-label="Direct link to SIGNED Endpoint Examples for POST /fapi/v1/order - HMAC Keys"
+            title="Direct link to SIGNED Endpoint Examples for POST /fapi/v1/order - HMAC Keys"
+            href="/docs/derivatives/usds-margined-futures/general-info#signed-endpoint-examples-for-post-fapiv1order---hmac-keys">​</a>
+    </h3>
+    <p>Here is a step-by-step example of how to send a vaild signed payload from the
+        Linux command line using <code>echo</code>, <code>openssl</code>, and <code>curl</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>apiKey</td>
+                <td>dbefbc809e3e83c283a984c3a1459732ea7db1360ca80c5c2c8867408d28cc83</td>
+            </tr>
+            <tr>
+                <td>secretKey</td>
+                <td>2b5eb11e18796d12d88f13dc27dbbd02c2cc51ff7059765ed9821957d82bb4d9</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>symbol</td>
+                <td>BTCUSDT</td>
+            </tr>
+            <tr>
+                <td>side</td>
+                <td>BUY</td>
+            </tr>
+            <tr>
+                <td>type</td>
+                <td>LIMIT</td>
+            </tr>
+            <tr>
+                <td>timeInForce</td>
+                <td>GTC</td>
+            </tr>
+            <tr>
+                <td>quantity</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>price</td>
+                <td>9000</td>
+            </tr>
+            <tr>
+                <td>recvWindow</td>
+                <td>5000</td>
+            </tr>
+            <tr>
+                <td>timestamp</td>
+                <td>1591702613943</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7" id="example-1-as-a-query-string">Example 1: As a query string<a
+            class="hash-link" aria-label="Direct link to Example 1: As a query string"
+            title="Direct link to Example 1: As a query string"
+            href="/docs/derivatives/usds-margined-futures/general-info#example-1-as-a-query-string">​</a></h4>
+    <blockquote>
+        <p><strong>Example 1</strong></p>
+    </blockquote>
+    <blockquote>
+        <p><strong>HMAC SHA256 signature:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ echo -n "symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;quantity=1&amp;price=9000&amp;timeInForce=GTC&amp;recvWindow=5000&amp;timestamp=1591702613943" | openssl dgst -sha256 -hmac "2b5eb11e18796d12d88f13dc27dbbd02c2cc51ff7059765ed9821957d82bb4d9"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (stdin)= 3c661234138461fcc7a7d8746c6558c9842d4e10870d2ecbedf7777cad694af9</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <blockquote>
+        <p><strong>curl command:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (HMAC SHA256)</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ curl -H "X-MBX-APIKEY: dbefbc809e3e83c283a984c3a1459732ea7db1360ca80c5c2c8867408d28cc83" -X POST 'https://fapi/binance.com/fapi/v1/order?symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;quantity=1&amp;price=9000&amp;timeInForce=GTC&amp;recvWindow=5000&amp;timestamp=1591702613943&amp;signature= 3c661234138461fcc7a7d8746c6558c9842d4e10870d2ecbedf7777cad694af9'</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <ul>
+        <li>
+            <p><strong>queryString:</strong></p>
+            <p>symbol=BTCUSDT<br>
+                &amp;side=BUY<br>
+                &amp;type=LIMIT<br>
+                &amp;timeInForce=GTC<br>
+                &amp;quantity=1<br>
+                &amp;price=9000<br>
+                &amp;recvWindow=5000<br>
+                &amp;timestamp=1591702613943</p>
+        </li>
+    </ul>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7" id="example-2-as-a-request-body">Example 2: As a request body<a
+            class="hash-link" aria-label="Direct link to Example 2: As a request body"
+            title="Direct link to Example 2: As a request body"
+            href="/docs/derivatives/usds-margined-futures/general-info#example-2-as-a-request-body">​</a></h4>
+    <blockquote>
+        <p><strong>Example 2</strong></p>
+    </blockquote>
+    <blockquote>
+        <p><strong>HMAC SHA256 signature:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ echo -n "symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;quantity=1&amp;price=9000&amp;timeInForce=GTC&amp;recvWindow=5000&amp;timestamp=1591702613943" | openssl dgst -sha256 -hmac "2b5eb11e18796d12d88f13dc27dbbd02c2cc51ff7059765ed9821957d82bb4d9"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (stdin)= 3c661234138461fcc7a7d8746c6558c9842d4e10870d2ecbedf7777cad694af9</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <blockquote>
+        <p><strong>curl command:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (HMAC SHA256)</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ curl -H "X-MBX-APIKEY: dbefbc809e3e83c283a984c3a1459732ea7db1360ca80c5c2c8867408d28cc83" -X POST 'https://fapi/binance.com/fapi/v1/order' -d 'symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;quantity=1&amp;price=9000&amp;timeInForce=GTC&amp;recvWindow=5000&amp;timestamp=1591702613943&amp;signature= 3c661234138461fcc7a7d8746c6558c9842d4e10870d2ecbedf7777cad694af9'</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <ul>
+        <li>
+            <p><strong>requestBody:</strong></p>
+            <p>symbol=BTCUSDT<br>
+                &amp;side=BUY<br>
+                &amp;type=LIMIT<br>
+                &amp;timeInForce=GTC<br>
+                &amp;quantity=1<br>
+                &amp;price=9000<br>
+                &amp;recvWindow=5000<br>
+                &amp;timestamp=1591702613943</p>
+        </li>
+    </ul>
+    <h4 class="anchor anchorWithStickyNavbar_fMI7" id="example-3-mixed-query-string-and-request-body">Example 3: Mixed
+        query string and request body<a class="hash-link"
+            aria-label="Direct link to Example 3: Mixed query string and request body"
+            title="Direct link to Example 3: Mixed query string and request body"
+            href="/docs/derivatives/usds-margined-futures/general-info#example-3-mixed-query-string-and-request-body">​</a>
+    </h4>
+    <blockquote>
+        <p><strong>Example 3</strong></p>
+    </blockquote>
+    <blockquote>
+        <p><strong>HMAC SHA256 signature:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ echo -n "symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;timeInForce=GTCquantity=1&amp;price=9000&amp;recvWindow=5000&amp;timestamp= 1591702613943" | openssl dgst -sha256 -hmac "2b5eb11e18796d12d88f13dc27dbbd02c2cc51ff7059765ed9821957d82bb4d9"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (stdin)= f9d0ae5e813ef6ccf15c2b5a434047a0181cb5a342b903b367ca6d27a66e36f2</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <blockquote>
+        <p><strong>curl command:</strong></p>
+    </blockquote>
+    <div class="language-shell codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-shell codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    (HMAC SHA256)</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    $ curl -H "X-MBX-APIKEY: dbefbc809e3e83c283a984c3a1459732ea7db1360ca80c5c2c8867408d28cc83" -X POST 'https://fapi.binance.com/fapi/v1/order?symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;timeInForce=GTC' -d 'quantity=1&amp;price=9000&amp;recvWindow=5000&amp;timestamp=1591702613943&amp;signature=f9d0ae5e813ef6ccf15c2b5a434047a0181cb5a342b903b367ca6d27a66e36f2'</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <ul>
+        <li><strong>queryString:</strong> symbol=BTCUSDT&amp;side=BUY&amp;type=LIMIT&amp;timeInForce=GTC</li>
+        <li><strong>requestBody:</strong> quantity=1&amp;price=9000&amp;recvWindow=5000&amp;timestamp= 1591702613943
+        </li>
+    </ul>
+    <p>Note that the signature is different in example 3.<br>
+        There is no &amp; between "GTC" and "quantity=1".</p>
+    <h3 class="anchor anchorWithStickyNavbar_fMI7" id="signed-endpoint-examples-for-post-fapiv1order---rsa-keys">SIGNED
+        Endpoint Examples for POST /fapi/v1/order - RSA Keys<a class="hash-link"
+            aria-label="Direct link to SIGNED Endpoint Examples for POST /fapi/v1/order - RSA Keys"
+            title="Direct link to SIGNED Endpoint Examples for POST /fapi/v1/order - RSA Keys"
+            href="/docs/derivatives/usds-margined-futures/general-info#signed-endpoint-examples-for-post-fapiv1order---rsa-keys">​</a>
+    </h3>
+    <ul>
+        <li>This will be a step by step process how to create the signature payload to send a valid signed payload.</li>
+        <li>We support <code>PKCS#8</code> currently.</li>
+        <li>To get your API key, you need to upload your RSA Public Key to your account and a corresponding API key will
+            be provided for you.</li>
+    </ul>
+    <p>For this example, the private key will be referenced as <code>test-prv-key.pem</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>apiKey</td>
+                <td>vE3BDAL1gP1UaexugRLtteaAHg3UO8Nza20uexEuW1Kh3tVwQfFHdAiyjjY428o2</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>symbol</td>
+                <td>BTCUSDT</td>
+            </tr>
+            <tr>
+                <td>side</td>
+                <td>SELL</td>
+            </tr>
+            <tr>
+                <td>type</td>
+                <td>MARKET</td>
+            </tr>
+            <tr>
+                <td>quantity</td>
+                <td>1.23</td>
+            </tr>
+            <tr>
+                <td>recvWindow</td>
+                <td>9999999</td>
+            </tr>
+            <tr>
+                <td>timestamp</td>
+                <td>1671090801999</td>
+            </tr>
+        </tbody>
+    </table>
+    <blockquote>
+        <p><strong>Signature payload (with the listed parameters):</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p><strong>Step 1: Construct the payload</strong></p>
+    <p>Arrange the list of parameters into a string. Separate each parameter with a <code>&amp;</code>.</p>
+    <p><strong>Step 2: Compute the signature:</strong></p>
+    <p>2.1 - Encode signature payload as ASCII data.</p>
+    <blockquote>
+        <p><strong>Step 2.2</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"> $ echo -n 'timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23' | openssl dgst -keyform PEM -sha256 -sign ./test-prv-key.pem</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>2.2 - Sign payload using RSASSA-PKCS1-v1_5 algorithm with SHA-256 hash function.</p>
+    <blockquote>
+        <p><strong>Step 2.3</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">$ echo -n 'timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23' | openssl dgst -keyform PEM -sha256 -sign ./test-prv-key.pem | openssl enc -base64</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">aap36wD5loVXizxvvPI3wz9Cjqwmb3KVbxoym0XeWG1jZq8umqrnSk8H8dkLQeySjgVY91Ufs%2BBGCW%2B4sZjQEpgAfjM76riNxjlD3coGGEsPsT2lG39R%2F1q72zpDs8pYcQ4A692NgHO1zXcgScTGgdkjp%2Brp2bcddKjyz5XBrBM%3D</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>2.3 - Encode output as base64 string.</p>
+    <blockquote>
+        <p><strong>Step 2.4</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">$  echo -n 'timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23' | openssl dgst -keyform PEM -sha256 -sign ./test-prv-key.pem | openssl enc -base64 | tr -d '\n'</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">aap36wD5loVXizxvvPI3wz9Cjqwmb3KVbxoym0XeWG1jZq8umqrnSk8H8dkLQeySjgVY91Ufs%2BBGCW%2B4sZjQEpgAfjM76riNxjlD3coGGEsPsT2lG39R%2F1q72zpDs8pYcQ4A692NgHO1zXcgScTGgdkjp%2Brp2bcddKjyz5XBrBM%3D</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>2.4 - Delete any newlines in the signature.</p>
+    <blockquote>
+        <p><strong>Step 2.5</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">aap36wD5loVXizxvvPI3wz9Cjqwmb3KVbxoym0XeWG1jZq8umqrnSk8H8dkLQeySjgVY91Ufs%2BBGCW%2B4sZjQEpgAfjM76riNxjlD3coGGEsPsT2lG39R%2F1q72zpDs8pYcQ4A692NgHO1zXcgScTGgdkjp%2Brp2bcddKjyz5XBrBM%3D</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>2.5 - Since the signature may contain <code>/</code> and <code>=</code>, this could cause issues with sending the
+        request. So the signature has to be URL encoded.</p>
+    <blockquote>
+        <p><strong>Step 2.6</strong></p>
+    </blockquote>
+    <div class="language-console codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-console codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"> curl -H "X-MBX-APIKEY: vE3BDAL1gP1UaexugRLtteaAHg3UO8Nza20uexEuW1Kh3tVwQfFHdAiyjjY428o2" -X POST 'https://fapi.binance.com/fapi/v1/order?timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23&amp;signature=aap36wD5loVXizxvvPI3wz9Cjqwmb3KVbxoym0XeWG1jZq8umqrnSk8H8dkLQeySjgVY91Ufs%2BBGCW%2B4sZjQEpgAfjM76riNxjlD3coGGEsPsT2lG39R%2F1q72zpDs8pYcQ4A692NgHO1zXcgScTGgdkjp%2Brp2bcddKjyz5XBrBM%3D'</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>2.6 - curl command</p>
+    <blockquote>
+        <p><strong>Bash script</strong></p>
+    </blockquote>
+    <div class="language-bash codeBlockContainer_zbXh theme-code-block"
+        style="--prism-color: #393A34; --prism-background-color: #f6f8fa; --darkreader-text--prism-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-bg--prism-background-color: var(--darkreader-background-f6f8fa, #1c1e1f);">
+        <div class="codeBlockContent_RFcP">
+            <pre tabindex="0" class="prism-code language-bash codeBlock_hldk thin-scrollbar"
+                style="color: rgb(57, 58, 52); background-color: rgb(246, 248, 250); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9); --darkreader-inline-bgcolor: var(--darkreader-background-f6f8fa, #1c1e1f);"
+                data-darkreader-inline-color=""
+                data-darkreader-inline-bgcolor=""><code class="codeBlockLines_aHhF"><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">#!/usr/bin/env bash</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"># Set up authentication:</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">apiKey="vE3BDAL1gP1UaexugRLtteaAHg3UO8Nza20uexEuW1Kh3tVwQfFHdAiyjjY428o2"   ### REPLACE THIS WITH YOUR API KEY</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain"># Set up the request:</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">apiMethod="POST"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">apiCall="v1/order"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">apiParams="timestamp=1671090801999&amp;recvWindow=9999999&amp;symbol=BTCUSDT&amp;side=SELL&amp;type=MARKET&amp;quantity=1.23"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">function rawurlencode {</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    local value="$1"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    local len=${#value}</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    local encoded=""</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    local pos c o</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    for (( pos=0 ; pos&lt;len ; pos++ ))</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    do</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">        c=${value:$pos:1}</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">        case "$c" in</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">            [-_.~a-zA-Z0-9] ) o="${c}" ;;</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">            * )   printf -v o '%%%02x' "'$c"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">        esac</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">        encoded+="$o"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    done</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    echo "$encoded"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">}</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">ts=$(date +%s000)</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">paramsWithTs="$apiParams&amp;timestamp=$ts"</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">rawSignature=$(echo -n "$paramsWithTs" \</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">               | openssl dgst -keyform PEM -sha256 -sign ./test-prv-key.pem \  ### THIS IS YOUR PRIVATE KEY. DO NOT SHARE THIS FILE WITH ANYONE.</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">               | openssl enc -base64 \</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">               | tr -d '\n')</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">signature=$(rawurlencode "$rawSignature")</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">curl -H "X-MBX-APIKEY: $apiKey" -X $apiMethod \</span><br></span><span class="token-line" style="color: rgb(57, 58, 52); --darkreader-inline-color: var(--darkreader-text-393a34, #c5c0b9);" data-darkreader-inline-color=""><span class="token plain">    "https://fapi.binance.com/fapi/$apiCall?$paramsWithTs&amp;signature=$signature"</span><br></span></code></pre>
+            <div class="buttonGroup_oDVH"><button type="button" class="clean-btn" aria-label="Toggle word wrap"
+                    title="Toggle word wrap"><svg viewBox="0 0 24 24" class="wordWrapButtonIcon_gN8n"
+                        aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"
+                            data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                    </svg></button><button type="button" aria-label="Copy code to clipboard" title="Copy"
+                    class="clean-btn"><span class="copyButtonIcons_hTZm" aria-hidden="true"><svg viewBox="0 0 24 24"
+                            class="copyButtonIcon_xA0c">
+                            <path fill="currentColor"
+                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_ZIiU">
+                            <path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"
+                                data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"></path>
+                        </svg></span></button></div>
+        </div>
+    </div>
+    <p>A sample Bash script containing similar steps is available in the right side.</p>
+    <hr>
+    <h2 class="anchor anchorWithStickyNavbar_fMI7" id="postman-collections">Postman Collections<a class="hash-link"
+            aria-label="Direct link to Postman Collections" title="Direct link to Postman Collections"
+            href="/docs/derivatives/usds-margined-futures/general-info#postman-collections">​</a></h2>
+    <p>There is now a Postman collection containing the API endpoints for quick and easy use.</p>
+    <p>For more information please refer to this page: <a href="https://github.com/binance-exchange/binance-api-postman"
+            target="_blank" rel="noopener noreferrer">Binance API Postman</a></p>
+</div>
